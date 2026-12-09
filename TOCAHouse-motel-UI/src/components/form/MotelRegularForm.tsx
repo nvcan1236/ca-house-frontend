@@ -31,14 +31,14 @@ const MotelRegularForm = () => {
   const loginValidationSchema = z.object({
     name: z.string().min(1),
     description: z.string(),
-    price: z.coerce.number(),
+    price: z.coerce.number<number | string>(),
     type: z.string(),
-    area: z.coerce.number(),
+    area: z.coerce.number<number | string>(),
     availableDate: z.preprocess(
-      (arg) => {
+      (arg: string | Date | undefined) => {
         if (typeof arg === "string" || arg instanceof Date) {
           const date = new Date(arg);
-          return date.toISOString();
+          return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
         }
         return arg;
       },
